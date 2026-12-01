@@ -420,3 +420,21 @@ button.nav .ic{width:36px;height:36px;font-size:17px}
   .ft-tools{margin-left:0;width:100%} .ft-tools input,.ft-tools select{flex:1;min-width:0}
 }
 @media print{ .fin-nav,.nova-linha,.ft-tools,.sw{display:none} }
+
+/* ---------- Início: ao passar o mouse, uma camada escura desliza da esquerda e o nome sobe ---------- */
+.home-q::after{border:0;background:linear-gradient(90deg,rgba(8,14,32,.92) 0%,rgba(10,18,40,.82) 70%,rgba(10,18,40,.7) 100%);
+  transform:translateX(-101%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.home-q:hover::after,.home-q:focus-visible::after{transform:translateX(0);border-color:transparent}
+.home-q:hover::before{background:linear-gradient(180deg,rgba(6,11,26,.05) 35%,rgba(6,11,26,.85))}
+.home-q{background-position:center;transition:background-position .6s ease}
+.home-q:hover{background-position:60% center}
+.home-txt{position:absolute;left:0;bottom:26px;z-index:1;transition:bottom .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.home-q:hover .home-txt,.home-q:focus-visible .home-txt{bottom:50%;transform:translateY(50%)}
+.home-txt::after{content:"Acessar →";margin-top:10px;font-size:14px;font-weight:700;color:var(--accent);opacity:0;transform:translateX(-12px);transition:.4s .15s}
+.home-q:hover .home-txt::after,.home-q:focus-visible .home-txt::after{opacity:1;transform:none}
+@media (max-width:900px){ .home-txt{bottom:16px} }
+@media (prefers-reduced-motion:reduce){ .home-q::after,.home-txt,.home-q{transition:none} }
+.home-txt::after{position:absolute;left:34px;top:100%;white-space:nowrap}
+@media (max-width:900px){ .home-txt::after{left:18px} }
+.home-txt::after{top:calc(100% - 22px)}
+@media (max-width:900px){ .home-txt::after{top:calc(100% - 12px)} }
