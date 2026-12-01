@@ -29,6 +29,7 @@ function render(){
   main.innerHTML = tela === 'inicio' ? inicio()
     : tela === 'painel' ? painel()
     : tela === 'agenda' ? agenda()
+    : tela === 'financeiro' ? financeiro()
     : tela.startsWith('obra:') ? detalheObra(tela.slice(5))
     : tela.startsWith('proposta:') ? verProposta(tela.slice(9)) : lista(tela);
   /* nas telas de lista o título já está no topo: esconde o repetido (mantém nos detalhes) */
