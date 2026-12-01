@@ -271,3 +271,67 @@ a.gcal:hover{background:rgba(34,211,238,.1)}
 @media print{ .fin-duas{grid-template-columns:1fr} }
 .fin-mais{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px}
 .fin-mais:empty{display:none}
+
+/* =====================================================================
+   LAYOUT NOVO: menu estreito de ícones + faixa de título + tela Início
+   ===================================================================== */
+.app{grid-template-columns:96px minmax(0,1fr)}
+.side{padding:14px 8px;align-items:center;gap:6px}
+.brand{background:none;border:0;padding:6px;cursor:pointer;border-radius:14px;align-items:center}
+.brand img{width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(34,211,238,.25))}
+#nav{gap:4px;width:100%;margin-top:8px}
+button.nav{flex-direction:column;gap:5px;padding:8px 2px;border-radius:14px;font-size:10.5px;line-height:1.15;
+  text-align:center;white-space:normal;color:#aab5d3;border:0}
+button.nav .ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;
+  font-size:19px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:.15s}
+button.nav .lb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+button.nav:hover{background:transparent;color:#fff}
+button.nav:hover .ic{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}
+button.nav.active{background:transparent;color:var(--accent);box-shadow:none;font-weight:700}
+button.nav.active .ic{background:linear-gradient(135deg,#22d3ee,#0ea5e9);border-color:transparent;box-shadow:var(--glow)}
+
+.topbar{max-width:none;padding:14px 28px;justify-content:space-between;gap:16px;flex-wrap:nowrap;
+  background:linear-gradient(90deg,#16224a,#111a3a 60%,#0e1733);border-bottom:1px solid rgba(34,211,238,.18)}
+.titulo{min-width:0;margin-right:auto}
+.titulo h1{margin:0;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titulo p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-style:italic}
+.top-logo{height:62px;width:auto;flex:none;cursor:pointer;filter:drop-shadow(0 0 10px rgba(34,211,238,.15))}
+.top h2.repetido{display:none}
+.top:has(h2.repetido){justify-content:flex-end}
+
+/* tela Início: quatro quadros com foto ocupando a tela */
+main.inicio{max-width:none;padding:0}
+.home{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:calc(100vh - 91px);min-height:460px;background:#060b1a}
+.home-q{position:relative;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;overflow:hidden;
+  display:flex;align-items:flex-end;text-align:left;font:inherit;transition:filter .25s}
+.home-q::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,26,.05) 35%,rgba(6,11,26,.85));transition:.25s}
+.home-q::after{content:"";position:absolute;inset:0;border:2px solid transparent;transition:.25s}
+.home-q:hover::before{background:linear-gradient(180deg,rgba(34,211,238,.08) 20%,rgba(6,11,26,.8))}
+.home-q:hover::after{border-color:rgba(34,211,238,.7)}
+.home-txt{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 34px 26px;color:#fff}
+.home-txt b{font-size:30px;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.home-txt small{font-size:14px;color:#cfe9f3;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row;padding:6px 8px;gap:4px}
+  .brand img{width:38px;height:38px}
+  #nav{flex-direction:row;margin-top:0;overflow-x:auto}
+  button.nav{flex:none;width:68px;padding:4px 2px}
+  button.nav .ic{width:34px;height:34px;font-size:16px}
+  .topbar{padding:10px 16px;flex-wrap:wrap}
+  .titulo h1{font-size:20px}
+  .top-logo{display:none}
+  .home{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+  .home-q{height:190px}
+  .home-txt{padding:0 18px 16px}
+  .home-txt b{font-size:24px}
+}
+@media print{ .side,.topbar{display:none!important} .app{display:block} }
+.side{scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+#nav{scrollbar-width:thin}
+button.nav{padding:5px 2px;gap:4px}
+button.nav .ic{width:36px;height:36px;font-size:17px}
+.brand img{width:46px;height:46px}
+@media (max-width:900px){ button.nav .ic{width:34px;height:34px} }

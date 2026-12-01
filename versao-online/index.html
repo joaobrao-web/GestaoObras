@@ -13,13 +13,12 @@
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><img src="assets/logo-escuro.png" alt="SB Tech Wall"><span class="sub">Gestão de Obras</span></div>
-    <div class="side-lbl">Menu</div>
+    <button class="brand" onclick="ir('inicio')" title="Início"><img src="assets/favicon-192.png" alt="SB Tech Wall"></button>
     <nav id="nav"></nav>
-    <div class="side-foot">SB Tech Wall</div>
   </aside>
   <div class="content">
     <header class="topbar">
+      <div class="titulo"><h1 id="tituloTela">Gestão de Obras</h1><p id="subTela"></p></div>
       <div class="backup">
         <span id="salvando" class="salvando"></span>
         <button onclick="exportar()" title="Salvar uma cópia de segurança dos dados">⬇ Salvar backup</button>
@@ -27,6 +26,7 @@
         <input type="file" id="imp" accept=".json" hidden onchange="importar(this)">
         <div id="usuario" class="usuario"></div>
       </div>
+      <img class="top-logo" src="assets/logo-escuro.png" alt="SB Tech Wall" onclick="ir('inicio')">
     </header>
     <main id="main"></main>
   </div>
@@ -46,6 +46,7 @@
 <script src="js/formatacao.js"></script>
 <script src="js/navegacao.js"></script>
 <script src="js/painel.js"></script>
+<script src="js/inicio.js"></script>
 <script src="js/obra.js"></script>
 <script src="js/listas.js"></script>
 <script src="js/formulario.js"></script>
